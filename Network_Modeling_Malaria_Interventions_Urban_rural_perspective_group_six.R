@@ -14,7 +14,7 @@ data <- data.frame(
 )
 
 #### MODIFIED FUNCTION FOR URBAN VS RURAL NETWORKS ####
-create_urban_rural_network <- function(data, setting = "urban", household_prob = 0.7, village_prob = 0.3) {
+create_urban_rural_network <- function(data, setting) {
   n <- nrow(data)
   adj_matrix <- matrix(0, n, n)
   rownames(adj_matrix) <- colnames(adj_matrix) <- data$Participant
@@ -221,7 +221,7 @@ urban_params <- list(
   beta = 0.3,                   # Lower transmission rate
   sigma = 0.14,
   gamma = 0.1,                  # Faster recovery (better healthcare)
-  immunity_waning = 0.004,      # Faster immunity waning
+  immunity_waning = 0.003,      # Faster immunity waning
   environmental_factor = 0.8,   # Less environmental influence
   asymptomatic_rate = 0.4,      # More symptomatic cases (better detection)
   initial_infected = c("ZEN", "AGN", "BAS")
@@ -231,7 +231,7 @@ rural_params <- list(
   beta = 0.5,                   # Higher transmission rate
   sigma = 0.14,
   gamma = 0.05,                 # Slower recovery (poorer healthcare)
-  immunity_waning = 0.002,      # Slower immunity waning
+  immunity_waning = 0.003,      # Slower immunity waning
   environmental_factor = 1.2,   # Strong environmental influence
   asymptomatic_rate = 0.2,      # More asymptomatic cases (poor detection)
   initial_infected = c("ZEN", "AGN", "BAS")
@@ -239,14 +239,14 @@ rural_params <- list(
 
 #### INTERVENTIONS TAILORED FOR EACH SETTING ####
 urban_interventions <- list(
-  ITN = list(coverage = 0.5, efficacy = 0.4, start_day = 30),
+  ITN = list(coverage = 0.6, efficacy = 0.4, start_day = 30),
   case_management = list(coverage = 0.8, start_day = 1),
   mass_screening = list(start_day = 60, frequency = 30),
   SMC = list(coverage = 0.7, months = c(6, 7, 8, 9))
 )
 
 rural_interventions <- list(
-  ITN = list(coverage = 0.8, efficacy = 0.7, start_day = 30),
+  ITN = list(coverage = 0.6, efficacy = 0.7, start_day = 30),
   IRS = list(coverage = 0.9, efficacy = 0.8, start_day = 60),
   case_management = list(coverage = 0.4, start_day = 1),
   SMC = list(coverage = 0.9, months = c(6, 7, 8, 9))
